@@ -1,0 +1,91 @@
+body{
+    min-height: 100vh;
+    margin:0;
+    background:linear-gradient(rgb(111, 212, 202),rgb(12, 178, 229)) ;
+}
+h1{
+    color: white;
+    text-align: center;
+}
+h2{
+    color:rgb(23, 113, 187) ;
+}
+input{
+    width: 90%;
+    height: 20px;
+}
+select{
+    width: 90%;
+    height: 30px; 
+}
+#des{
+    width: 90%;
+    height: 50px;
+
+}
+#add{
+    width: 90%;
+    height: 30px;
+    background:linear-gradient(rgb(111, 212, 202),rgb(12, 178, 229)) ;
+    border: none;
+    border-radius:5px;
+    color: white;
+} 
+
+#form,#myevent,#lower{
+    background-color: white;
+    border-radius: 15px;
+    padding-left: 20px;
+
+}
+#form{
+    width: 300px;
+    height: 600px;
+    
+}
+#myevent{
+    width: 600px;
+    height: 600px;
+}
+#twobutton{
+    display: flex;
+    
+    
+    gap:7px;
+    justify-content: space-evenly;
+    
+  
+
+}
+ #box{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    min-height: 100px;
+ }
+
+.event{
+    width: 45%;
+    height: 30px;
+    background:linear-gradient(rgb(111, 212, 202),rgb(12, 178, 229)) ;
+    border: none;
+    border-radius:5px;
+    color: white;
+}
+
+#lower{
+    width: 950px;
+    height: 150px;
+    margin: 30px auto;
+    padding-top: 5px;
+
+}
+
+#upper{
+    display: flex;
+    flex-wrap: wrap;
+    min-height: 100px;
+    gap:30px;
+    justify-content: center;
+    
+}

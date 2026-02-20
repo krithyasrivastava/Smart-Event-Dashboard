@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Event Dashboard</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <h1>Smart Event Dashboard</h1>
+    <div id="upper"><div id="form"><form>
+        <h2>Add New Event</h2>
+        <p>Event Title :</p>
+        <input id="title" type="text">
+        <p>Event Date :</p>
+        <input id="date" type="date"><br><br>
+        <label>Category :</label><br><br>
+        <select id="select">
+            <option>Confernce</option>
+            <option>Workshop</option>
+            <option>Meetup</option>
+            <option>Webinar</option> 
+            <option>Social</option> 
+        </select>
+        <p>Decription :</p>
+        <textarea id="des" type="text"> </textarea>
+       <br><br>
+       
+        </form>
+         <button id="add">Add Event</button>
+    </div>
+
+
+    <div id="myevent">
+        <h2>My Events</h2>
+        <div id="twobutton">
+        <button class="event" id="clearAll">Clear All Events</button>
+        <button class="event">Add Sample Events</button>
+       </div>
+
+        
+    <div id="box"></div>
+    </div>
+    </div>
+
+    <div id="lower"><div id="dom">
+        <h2>DOM Manipulation Demo</h2>
+        <input id="demo" type="text"  placeholder="press any key:">
+    </div>
+        
+    </div>
+</body>
+<script>
+    let events= JSON.parse(localStorage.getItem("events"))||[]
+    events.forEach (event => displayDiv(event));
+
+    let Add = document.querySelector("#add").addEventListener("click", addEvent)
+     function addEvent(e){
+        e.preventDefault();
+        let title= document.querySelector("#title").value
+        let date = document.querySelector("#date").value
+        let category = document.querySelector("#select").value
+        let description = document.querySelector("#des").value
+        console.log(title,date,category,description);
+
+        if (!title|| !date){
+            alert("please fill title and date")
+            return
+
+        }
+        
+    
+
+        let NewEvent={
+            title,
+            date,
+            category,
+            description
+        };
+        events.push(NewEvent);
+        localStorage.setItem("events",JSON.stringify(events))
+        displayDiv(NewEvent);
+
+
+    }
+    function displayDiv(event){
+        const box = document.querySelector("#box");
+        const div= document.createElement("div");
+        div.style.border="1px solid #ccc";
+        div.style.background="linear-gradient(rgb(111, 212, 202),rgb(12, 178, 229))"
+        div.style.padding="5px"
+        div.style.margin="10px"
+        div.style.borderRadius="8px"
+        div.style.width="200px"
+        div.style.color="white"
+
+
+
+
+        const title = document.createElement("h3");
+        title.textContent = event.title;
+
+        const Date = document.createElement("p");
+        date.textContent = "date:"+ event.date;
+
+        const category = document.createElement("p");
+        category.textContent = "category:" + event.category;
+
+        const description= document.createElement("p");
+        description.textContent= event.description
+
+        const deleteBtn = document.createElement("button") ;
+        deleteBtn.textContent= "Delete";
+        deleteBtn.style.backgroundColor = "red";
+        deleteBtn.style.color = "white";
+        deleteBtn.style.border = "none";
+        deleteBtn.style.padding = "5px 10px";
+        deleteBtn.style.marginTop = "5px";
+        deleteBtn.style.cursor = "pointer";
+
+        deleteBtn.addEventListener("click", function(){
+            div.remove();
+            localStorage.removeItem("events")
+        
+        })
+
+
+        div.appendChild(title);
+        div.appendChild(Date);
+        div.appendChild(category)  ;
+        div.appendChild(description);
+        div.appendChild(deleteBtn);
+
+        box.appendChild(div)
+                 
+
+
+
+
+        
+    }
+    document.querySelector("#clearAll").addEventListener("click", function(){
+        document.querySelector("#box").innerHTML="";
+        events= []
+        localStorage.removeItem("events")
+    });
+    document.querySelectorAll(".event")[1].addEventListener("click", function(){
+
+    const sampleData = [
+        {
+            title: "Tech Conference",
+            date: "2026-03-10",
+            category: "Conference",
+            description: "Annual tech meetup."
+        },
+        {
+            title: "Web Workshop",
+            date: "2026-04-15",
+            category: "Workshop",
+            description: "Frontend development workshop."
+        }
+    ];
+
+    sampleData.forEach(ev => {
+        events.push(ev);
+        displayDiv(ev);
+    });
+});
+
+ let dom = document.querySelector("#demo").addEventListener("keydown",manipulation() );
+     function manipulation(){
+        document.getElementById("keyDisplay").textContent = manipulation.key;
+    }
+    
+    
+
+
+    
+        
+
+        
+    
+</script>
+</html>
